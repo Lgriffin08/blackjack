@@ -260,3 +260,98 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .card.deal-in, .card.flip { animation: none; }
 }
+
+/* ---------- sign-in & greeting ---------- */
+
+.game { display: contents; }
+
+.login {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.login-card {
+  width: min(100%, 420px);
+  padding: 2rem 1.75rem;
+  text-align: center;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(242, 193, 78, 0.35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.login-art { display: flex; justify-content: center; margin-bottom: 1.25rem; }
+.login-art img {
+  width: 84px;
+  border-radius: 6px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+.login-art img:first-child { transform: rotate(-8deg) translateX(10px); }
+.login-art img:last-child { transform: rotate(8deg) translateX(-10px); }
+
+.login-card h2 {
+  margin: 0 0 0.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.6rem;
+  color: var(--gold);
+}
+
+.login-sub { margin: 0 0 1.5rem; color: var(--muted); line-height: 1.45; }
+
+.google-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #dadce0;
+  background: #fff;
+  color: #1f1f1f;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.google-btn:hover:not(:disabled) { background: #f6f8fa; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+
+.login-error { margin: 1rem 0 0; color: var(--lose); font-weight: 600; }
+
+.user { display: flex; align-items: center; gap: 0.6rem; }
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  object-fit: cover;
+  flex: none;
+}
+.avatar.initial {
+  display: grid;
+  place-items: center;
+  background: var(--felt-dark);
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.greeting { white-space: nowrap; }
+.greeting strong { color: var(--gold); }
+
+.btn.small { min-width: 0; padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+
+.topbar { flex-wrap: wrap; }
+
+@media (max-width: 560px) {
+  .topbar { padding: 0.6rem 0.8rem; row-gap: 0.5rem; }
+  .user {
+    order: 3;
+    width: 100%;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .user .btn.small { margin-left: auto; }
+  .avatar { width: 30px; height: 30px; }
+}

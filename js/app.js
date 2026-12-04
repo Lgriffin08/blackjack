@@ -8,7 +8,8 @@ const RESHUFFLE_AT = Math.floor(52 * DECKS * 0.25); // reshuffle when 75% of the
 const START_BANKROLL = 1000;
 const MAX_HANDS = 4;
 const DEAL_DELAY = 380;
-const STORAGE_KEY = 'blackjack-save-v1';
+const STORAGE_PREFIX = 'blackjack-save-v1';
+let storageKey = STORAGE_PREFIX; // one save per signed-in player
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -41,7 +42,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function load() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const saved = JSON.parse(localStorage.getItem(storageKey));
     if (saved) {
       state.bankroll = saved.bankroll ?? START_BANKROLL;
       state.record = { ...state.record, ...saved.record };
@@ -52,7 +53,7 @@ function load() {
 
 function save() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    localStorage.setItem(storageKey, JSON.stringify({
       // A bet waiting on the table still belongs to the bankroll.
       bankroll: state.bankroll + (state.phase === 'betting' ? state.bet : 0),
       record: state.record,
@@ -443,7 +444,16 @@ document.addEventListener('keydown', (e) => {
   btn.click();
 });
 
-async function init() {
+let started = false;
+
+/**
+ * Start the table for a signed-in player.
+ * player: { id, firstName } — the bankroll is saved separately for each player id.
+ */
+export async function startGame(player) {
+  if (started) return;
+  started = true;
+  storageKey = `${STORAGE_PREFIX}:${player.id}`;
   load();
   // Saved lastBet is placed back on the table.
   state.bankroll -= state.bet;
@@ -451,12 +461,11 @@ async function init() {
   try {
     await ensureShoe();
     state.phase = 'betting';
-    setMessage(state.bet ? 'Deal when ready, or change your bet.' : 'Place your bet to begin.');
+    const hello = player.firstName ? `Welcome, ${player.firstName}! ` : 'Welcome! ';
+    setMessage(`${hello}${state.bet ? 'Deal when ready, or change your bet.' : 'Place your bet to begin.'}`);
   } catch (err) {
     state.phase = 'error';
     setMessage(`${err.message} Refresh to try again.`, true);
   }
   render();
 }
-
-init();
